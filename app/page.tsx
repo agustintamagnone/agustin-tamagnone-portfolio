@@ -362,7 +362,7 @@ export default function Home(): JSX.Element {
         </section>
 
         <section id="contact" className="text-center mb-20 z-20">
-          <motion.h2 className="text-4xl font-bold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>Contact Me</motion.h2>
+          <motion.h2 className="text-4xl font-bold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>Contact me</motion.h2>
           <motion.p className="mt-4 mb-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>You can reach out to me via <a href="mailto:agustintamagnone1@hotmail.com" className="relative text-blue-500 hover:underline">agustintamagnone1@hotmail.com</a> or through this form.</motion.p>
           <form action="https://formspree.io/f/mjkyvoog " method="POST" className={`relative mt-6 max-w-lg mx-auto  p-6 rounded-lg ${darkMode ? "border border-white" : "border border-black"}`}>
             <input type="email" name="email" placeholder="Your email" required className="w-full p-3 text-black rounded-md bg-white border border-black-300 mb-4" />
@@ -378,7 +378,7 @@ export default function Home(): JSX.Element {
       </main>
 
       <footer className={`relative z-10 border-t py-3 flex flex-row items-center text-center ${darkMode ? " border-white" : "border-black"}`}>
-        <p className="flex-1/2">© 2025 Designed with ❤️ by Agustin Tamagnone. All rights reserved.</p>
+        <p className="flex-1/2">© 2026 Designed with ❤️ by Agustin Tamagnone. All rights reserved.</p>
         <div className="flex-1/3 flex items-center justify-center py-6 space-x-3">
           <ButtonPrimary text="Schedule a Meeting" darkMode href="https://calendar.app.google/x9MNvYvJyzQe1RKv8" />
           <a href="https://www.linkedin.com/in/agustin-tamagnone" target="_blank">
