@@ -18,7 +18,7 @@ type EducationProps = {
 const EducationCard = ({ educations, darkMode }: EducationProps) => {
   return (
     <section id="education" className="text-center">
-      <h2 className="text-4xl font-bold">My education</h2>
+      <h2 className="text-4xl font-bold">Education</h2>
       <div className="mt-10 space-y-10">
         {educations.map((education, index) => (
           <div
