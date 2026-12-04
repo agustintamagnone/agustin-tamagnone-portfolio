@@ -1,5 +1,5 @@
 "use client"
-
+ 
 import { useState } from "react";
 import { motion } from "framer-motion";
 import ProjectCard from "../components/ProjectCard";
@@ -17,51 +17,70 @@ import "swiper/css";
 import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-
+ 
 export default function Home(): JSX.Element {
   // Estado para manejar el tema del sitio
   const [darkMode, setDarkMode] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-
+ 
   const experiences = [
     {
-      date: "SEPT 2025 - PRESENT",
-      title: "Backend Developer",
+      date: "AUG 2025 - PRESENT",
+      title: "QA & Backend Software Engineer",
       company: "Toppan Digital Language - Madrid, Spain",
       logo: "/tdl-logo.png",
-      challenge: "Development of internal company processes based on a service using Machine Learning on a RoBERTa Transformers-based model, Natural Language Processing (NLP), and Named Entity Recognition (NER).",
-      action: "Assisted the development of this service through the implementation of Data Access services using Graph QL and also Unit/Integration testing throughout the whole process.",
-      result: "Contributed to the internal deployment of this model that makes a big impact to our company's scope of clients, opening significantly the market opportunities, and also saves a big amount of time on our internal processes and tasks facilitating a faster delivery to our customers."
+      context: "Quality and backend development for internal services, including an ML-based PII anonymization service, within an Agile/Scrum team.",
+      bullets: [
+        "Supported the development and training of a RoBERTa NLP/NER model to anonymize Personally Identifiable Information (PII) in documents.",
+        "Built an end-to-end QA automation suite for the anonymization service, integrated into the CI/CD pipeline.",
+        "Designed test cases, validated tickets and performed API and regression testing.",
+        "Maintained and improved existing backend systems: refactoring, database management, GraphQL data access services and new features."
+      ],
+      impact: "Every change to the anonymization service is validated automatically in CI/CD, enabling faster and safer releases.",
+      tech: ["JUnit", "xUnit", "Pact", "Playwright", "Cypress", "GraphQL", "RoBERTa", "CI/CD", "Jira"]
     },
     {
       date: "JAN 2024 - NOV 2024",
       title: "Territory Manager (South America and Canada)",
       company: "UTR Sports - Palo Alto, CA",
       logo: "/utr-logo.png",
-      challenge: "To expand and elevate tennis and the presence of the brand in South America and Canada by bringing innovative prospects to Clubs and Associations in these countries and provide more opportunities to players in the region.",
-      action: "Spearheaded new sales initiatives to attract new clubs and associations, developed new circuit of tournaments, oversaw and enhanced relationships with existing clients.",
-      result: "Contributed with the expansion of the tournaments of big importance that distributed over $200,000 USD in Argentina and Canada and to the other regions which provides competition and prize money opportunities for players and visibility with those tournaments itself in platforms such as Amazon Video, innovating and elevating tennis and increasing the exposure of the brand in my region."
+      context: "Expand tennis and the UTR brand across clubs and associations in South America and Canada.",
+      bullets: [
+        "Spearheaded new sales initiatives to attract clubs and associations.",
+        "Developed a new circuit of tournaments for players in the region.",
+        "Managed and strengthened relationships with existing clients."
+      ],
+      impact: "Helped expand tournaments distributing over $200,000 USD in prize money in Argentina and Canada, streamed on platforms such as Amazon Video.",
+      tech: ["Sales", "Business Development", "Client Relations"]
     },
     {
       date: "JAN 2023 - DEC 2024",
       title: "Program Manager (College Dpt.)",
       company: "UTR Sports - Palo Alto, CA",
       logo: "/utr-logo.png",
-      challenge: "Expansion of the UTR brand and projects into Universities across the US by helping College Coaches and bringing more competition opportunities for players.",
-      action: "Promotion and sale of two key products, 'Summer Camps' and 'College Circuits,' to college tennis coaches, which helps driving revenue for their programs and brings competition opportunities to players.",
-      result: "Contributed growth of department revenue by 63% and strengthened college coach relationships with our brand by helping them make revenue with our projects which brought competition and prize money opportunities to college and junior players."
+      context: "Grow UTR's presence in US college tennis by helping coaches and creating competition opportunities for players.",
+      bullets: [
+        "Promoted and sold two key products, 'Summer Camps' and 'College Circuits', to college tennis coaches.",
+        "Helped programs generate revenue while bringing competition and prize money opportunities to college and junior players."
+      ],
+      impact: "Contributed to 63% growth in department revenue.",
+      tech: ["Sales", "Account Management", "Partnerships"]
     },
     {
       date: "MAY 2022 - MAY 2023",
-      title: "Web Developer (Wordpress, PHP, JavaScript and SASS)",
+      title: "Web Developer",
       company: "Cardinal Digital Marketing - Atlanta, GA",
       logo: "/cardinal-logo.png",
-      challenge: "Company needed to expand offerings, accelerate time of development and deliver products to clients faster, in a development team of two people.",
-      action: "Built a modular Landing Page builder which contains over 60 reusable modules and contributed on maintenance of current client sites.",
-      result: "Helped increase company delivery of products by 10x with boilerplate sites that were already built and cultivated an efficient work environment."
+      context: "Two-person development team that needed to expand offerings and deliver client sites faster.",
+      bullets: [
+        "Built a modular Landing Page builder with over 60 reusable modules.",
+        "Maintained and improved existing client websites."
+      ],
+      impact: "Helped increase product delivery by 10x through reusable boilerplate sites.",
+      tech: ["WordPress", "PHP", "JavaScript", "SASS"]
     }
   ];
-
+ 
   const educations = [
     {
       logo: "/upm.png",
@@ -70,6 +89,7 @@ export default function Home(): JSX.Element {
       graduation: "September 2025 - June 2027",
       gpa: "Current Average (1-10 scale): 9.6",
       details: [
+        "Research Project: LLM-as-a-Judge for evaluating data extracted from Software Engineering papers"
       ]
     },
     {
@@ -84,7 +104,7 @@ export default function Home(): JSX.Element {
       ]
     }
   ];
-
+ 
   const certifications = [
     {
       badge: "/microsoft-logo.png",
@@ -102,8 +122,16 @@ export default function Home(): JSX.Element {
       date: "In Progress",
     },
   ];
-
+ 
   const projects = [
+    {
+      image: darkMode ? "/upm-research-dark.png" : "/upm-research-light.png",
+      title: "LLM-as-a-Judge (UPM Research)",
+      labels: ["LLM Evaluation", "Research"],
+      description: "LLM-based judge that evaluates experiment summaries extracted from Software Engineering papers against expert references, justifying hits, omissions and errors.",
+      liveLink: "#",
+      githubLink: "#"
+    },
     {
       image: "/fake-news-detector.png",
       title: "Fake News Detector Machine Learning Project",
@@ -145,20 +173,20 @@ export default function Home(): JSX.Element {
       githubLink: "#"
     }
   ];
-
-
+ 
+ 
   return (
     <div className={darkMode ? "bg-black text-white min-h-screen" : "bg-white text-black min-h-screen"}>
-
+ 
       <CoverParticles />
-
+ 
       <main className="max-w-[1180px] w-full mx-auto px-6 z-30">
-
+ 
         <div className="relative z-20">
           <header className="fixed top-0 left-0 right-0 flex justify-center bg-opacity-90 backdrop-blur-md z-40 shadow-md">
             <div className="max-w-[1180px] w-full flex items-center justify-between px-6 py-4">
               <a href="#" className="text-xl">Agustin Tamagnone</a>
-
+ 
               {/* Desktop Navigation */}
               <nav className="hidden md:flex text-center">
                 <ul className="flex justify-center space-x-6 text-lg">
@@ -169,14 +197,14 @@ export default function Home(): JSX.Element {
                   <li><a href="#contact" className="hover:text-gray-400">Contact</a></li>
                 </ul>
               </nav>
-
+ 
               {/* Mobile Menu Button */}
               <div className="md:hidden flex items-center">
                 <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 rounded-md">
                   {menuOpen ? <X size={24} className={`${darkMode ? "text-white" : "text-black"}`} /> : <Menu size={24} className={`${darkMode ? "text-white" : "text-black"}`} />}
                 </button>
               </div>
-
+ 
               <div className="hidden md:flex items-center space-x-4">
                 <a href="https://www.linkedin.com/in/agustin-tamagnone" target="_blank" rel="noopener noreferrer">
                   <Linkedin className="transition duration-300 hover:text-gray-400" size={22} />
@@ -196,7 +224,7 @@ export default function Home(): JSX.Element {
               </div>
             </div>
           </header>
-
+ 
           {/* Mobile Menu Drawer */}
           {menuOpen && (
             <div className={`fixed top-0 left-0 w-full h-screen flex flex-col items-center justify-center space-y-6 z-50 md:hidden transition-colors duration-300 ${darkMode ? "bg-black bg-opacity-90 text-white" : "bg-white text-black"}`}>
@@ -228,7 +256,7 @@ export default function Home(): JSX.Element {
             </div>
           )}
         </div>
-
+ 
         <section id="about" className="flex flex-col pt-40 py-20 text-center">
           <div className="flex flex-col text-center items-center">
             <Image src="/profile-bandw2.png" width={300} height={300} alt="Profile" className="relative rounded-lg w-32 top-2 md:w-48" />
@@ -280,7 +308,7 @@ export default function Home(): JSX.Element {
             </div>
           </div>
         </section>
-
+ 
         <section id="experience" className="py-20">
           <motion.h2 className="text-4xl font-bold text-center">Experience</motion.h2>
           <div className="mt-10 -right-2 relative border-l-2 border-gray-400 dark:border-gray-600 pl-8">
@@ -292,17 +320,33 @@ export default function Home(): JSX.Element {
                 <p className="text-sm">{exp.date}</p>
                 <h3 className="text-xl font-bold">{exp.title}</h3>
                 <p className="text-lg font-semibold">{exp.company}</p>
-                <p className="mt-2"><strong>Challenge:</strong> {exp.challenge}</p>
-                <p className="mt-2"><strong>Action:</strong> {exp.action}</p>
-                <p className="mt-2"><strong>Result:</strong> {exp.result}</p>
+                <p className="mt-2 italic opacity-80">{exp.context}</p>
+                <ul className="mt-2 list-disc pl-5 space-y-1">
+                  {exp.bullets.map((bullet, i) => (
+                    <li key={i}>{bullet}</li>
+                  ))}
+                </ul>
+                {exp.impact && (
+                  <p className="mt-2"><strong>Impact:</strong> {exp.impact}</p>
+                )}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {exp.tech.map((t) => (
+                    <span
+                      key={t}
+                      className={`text-xs px-3 py-1 rounded-full border ${darkMode ? "border-white/40" : "border-black/40"}`}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
         </section>
-
+ 
         <section id="projects" className="py-20 relative">
           <h2 className="text-4xl font-bold text-center">Projects</h2>
-
+ 
           <div className="mt-10 relative">
             {projects.length > 3 ? (
               <>
@@ -326,7 +370,7 @@ export default function Home(): JSX.Element {
                     </SwiperSlide>
                   ))}
                 </Swiper>
-
+ 
                 {/* Left Arrow - Positioned Outside Cards */}
                 <button
                   className={`custom-swiper-button-prev absolute top-1/2 -left-16 transform -translate-y-1/2 z-50 ${darkMode ? "text-white" : "text-black"
@@ -334,7 +378,7 @@ export default function Home(): JSX.Element {
                 >
                   <ChevronLeft size={32} />
                 </button>
-
+ 
                 {/* Right Arrow - Positioned Outside Cards */}
                 <button
                   className={`custom-swiper-button-next absolute top-1/2 -right-16 transform -translate-y-1/2 z-50 ${darkMode ? "text-white" : "text-black"
@@ -352,15 +396,15 @@ export default function Home(): JSX.Element {
             )}
           </div>
         </section>
-
+ 
         <section id="education" className="py-20 text-center">
           <EducationCard educations={educations} darkMode={darkMode} />
         </section>
-
+ 
         <section id="certifications" className="py-20 pt-0.5 text-center">
           <CertificationCard certifications={certifications} darkMode={darkMode} />
         </section>
-
+ 
         <section id="contact" className="text-center mb-20 z-20">
           <motion.h2 className="text-4xl font-bold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>Contact me</motion.h2>
           <motion.p className="mt-4 mb-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>You can reach out to me via <a href="mailto:agustintamagnone1@hotmail.com" className="relative text-blue-500 hover:underline">agustintamagnone1@hotmail.com</a> or through this form.</motion.p>
@@ -376,7 +420,7 @@ export default function Home(): JSX.Element {
           </form>
         </section>
       </main>
-
+ 
       <footer className={`relative z-10 border-t py-3 flex flex-row items-center text-center ${darkMode ? " border-white" : "border-black"}`}>
         <p className="flex-1/2">© 2026 Designed with ❤️ by Agustin Tamagnone. All rights reserved.</p>
         <div className="flex-1/3 flex items-center justify-center py-6 space-x-3">
